@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart' as flutter_rating_bar;
 
 /// Allows to tweak the plugin dialogs.
@@ -43,9 +43,9 @@ class DialogStyle {
 // In order to allow the user to use this rating widget class, we have to expose it through our package.
 
 /// Local exposure of the Rating Widget class. Use this to customize the Rating Widget if you don't want to use [StartRatingOptions.itemBuilder].
-class RatingWidget extends flutter_rating_bar.RatingWidget {
+class RatingWidget extends flutter_rating_bar.RatingItems {
   /// Creates a new rating widget instance.
-  RatingWidget({
+  const RatingWidget({
     required super.full,
     required super.half,
     required super.empty,
@@ -55,7 +55,7 @@ class RatingWidget extends flutter_rating_bar.RatingWidget {
 /// Just a little class that allows to customize some rating bar options.
 class StarRatingOptions {
   /// The rating widget.
-  final flutter_rating_bar.RatingWidget? ratingWidget;
+  final flutter_rating_bar.RatingItems? ratingWidget;
 
   /// The item builder.
   /// Will override the [ratingWidget] setting if specified.
