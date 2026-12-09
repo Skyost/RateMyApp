@@ -1,3 +1,9 @@
+## 3.0.0
+* **Breaking:** migrated from `package:flutter/material.dart` to `package:material_ui`.
+* Updated `flutter_rating_bar` to 5.0.0 (now built on `material_ui`) and moved to its new API (`RatingItems`, `glowStyle`, `itemSpacing`, `enableDrag`, `alignment`).
+* `StarRatingOptions.direction` and `glowColor` are now actually applied to the rating bar.
+* Raised minimum Flutter to 3.47.0 and Dart to 3.13.0.
+
 ## 2.4.2
 * Migrated the plugin to built-in Kotlin.
 

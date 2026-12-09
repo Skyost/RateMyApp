@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart' as flutter_rating_bar;
 import 'package:rate_my_app/rate_my_app.dart';
 
@@ -215,41 +215,42 @@ class _RateMyAppStarDialogState extends State<RateMyAppStarDialog> {
   }
 
   /// Creates the rating bar.
-  flutter_rating_bar.RatingBar createRatingBar() {
-    if (widget.starRatingOptions.itemBuilder == null) {
-      return flutter_rating_bar.RatingBar(
-        onRatingUpdate: (rating) {
-          setState(() => currentRating = rating);
-        },
-        ratingWidget: widget.starRatingOptions.ratingWidget ?? createDefaultRatingWidget(),
-        initialRating: widget.starRatingOptions.initialRating,
-        minRating: widget.starRatingOptions.minRating,
-        allowHalfRating: widget.starRatingOptions.allowHalfRating,
-        itemPadding: widget.starRatingOptions.itemPadding,
-        itemSize: widget.starRatingOptions.itemSize,
-        itemCount: widget.starRatingOptions.itemCount,
-        glow: widget.starRatingOptions.glow,
-        glowRadius: widget.starRatingOptions.glowRadius,
-        tapOnlyMode: widget.starRatingOptions.tapOnlyMode,
-        wrapAlignment: widget.starRatingOptions.wrapAlignment,
-      );
-    }
-    return flutter_rating_bar.RatingBar.builder(
-      onRatingUpdate: (rating) {
-        setState(() => currentRating = rating);
-      },
-      itemBuilder: widget.starRatingOptions.itemBuilder!,
-      initialRating: widget.starRatingOptions.initialRating,
-      minRating: widget.starRatingOptions.minRating,
-      allowHalfRating: widget.starRatingOptions.allowHalfRating,
-      itemPadding: widget.starRatingOptions.itemPadding,
-      itemSize: widget.starRatingOptions.itemSize,
-      itemCount: widget.starRatingOptions.itemCount,
-      glow: widget.starRatingOptions.glow,
-      glowRadius: widget.starRatingOptions.glowRadius,
-      tapOnlyMode: widget.starRatingOptions.tapOnlyMode,
-      wrapAlignment: widget.starRatingOptions.wrapAlignment,
-    );
+  Widget createRatingBar() {
+    final options = widget.starRatingOptions;
+    final itemSpacing = options.direction == Axis.horizontal ? options.itemPadding.horizontal : options.itemPadding.vertical;
+    final glowStyle = options.glow ? flutter_rating_bar.RatingGlow(color: options.glowColor, radius: options.glowRadius) : flutter_rating_bar.RatingGlow.none;
+    void onRatingUpdate(double rating) => setState(() => currentRating = rating);
+
+    final bar = options.itemBuilder == null
+        ? flutter_rating_bar.RatingBar(
+            onRatingUpdate: onRatingUpdate,
+            items: options.ratingWidget ?? createDefaultRatingWidget(),
+            initialRating: options.initialRating,
+            minRating: options.minRating,
+            allowHalfRating: options.allowHalfRating,
+            itemSpacing: itemSpacing,
+            itemSize: options.itemSize,
+            itemCount: options.itemCount,
+            direction: options.direction,
+            glowStyle: glowStyle,
+            enableDrag: !options.tapOnlyMode,
+            alignment: options.wrapAlignment,
+          )
+        : flutter_rating_bar.RatingBar.builder(
+            onRatingUpdate: onRatingUpdate,
+            itemBuilder: options.itemBuilder!,
+            initialRating: options.initialRating,
+            minRating: options.minRating,
+            allowHalfRating: options.allowHalfRating,
+            itemSpacing: itemSpacing,
+            itemSize: options.itemSize,
+            itemCount: options.itemCount,
+            direction: options.direction,
+            glowStyle: glowStyle,
+            enableDrag: !options.tapOnlyMode,
+            alignment: options.wrapAlignment,
+          );
+    return Padding(padding: options.itemPadding, child: bar);
   }
 
   /// Creates the default rating widget.
